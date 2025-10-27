@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Portafolio — Duván Suesca</title>
+  <style>
+    /* ======== ESTILOS BASE ======== */
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
+      margin: 0;
+      background: #fff;
+      color: #111;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    /* ======== HEADER ======== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      background: rgba(223, 223, 223, 0.8);
+      backdrop-filter: blur(7px);
+      border-bottom: 1px solid #eee;
+      z-index: 1000;
+    }
+
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+      font-weight: bold;
+      color: #870000;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 1.5rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #111;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: #870000;
+    }
+
+    /* ======== SECCIONES ======== */
+    .hero {
+      text-align: center;
+      padding: 15rem 1rem;
+      color: #ffffff;
+      background-image: linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.5),
+        rgba(0, 0, 0, 0.5)
+      ), url('imagenes/duvan.jpg');
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-position: center center;
+    }
+
+    /* ✅ Solo este párrafo será blanco */
+    .hero p {
+      color: #fff;
+    }
+
+    .section {
+      text-align: center;
+      padding: 8rem 1rem;
+      border-top: 1px solid #cbc7c7;
+    }
+
+    h2 {
+      font-size: 2.2rem;
+      margin-bottom: 1rem;
+    }
+
+    p {
+      font-size: 1rem;
+      color: #333;
+      max-width: 800px;
+      margin: 0 auto 2rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.8rem 1.5rem;
+      background: #870000;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 2rem;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #333;
+    }
+
+    /* ======== GALERÍAS ======== */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      justify-items: center;
+      max-width: 1000px;
+      margin: 3rem auto 0;
+    }
+
+    .gallery-item {
+      width: 100%;
+      overflow: hidden;
+      border-radius: 16px;
+      background: #fafafa;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      transition: transform 0.3s ease;
+      cursor: pointer;
+    }
+
+    .gallery-item:hover {
+      transform: translateY(-5px);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.05);
+    }
+
+    /* ======== LIGHTBOX ======== */
+    .lightbox {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.9);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      visibility: hidden;
+      opacity: 0;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+      z-index: 2000;
+    }
+
+    .lightbox.active {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    .lightbox img {
+      max-width: 90%;
+      max-height: 90%;
+      border-radius: 12px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.4);
+    }
+
+    .lightbox:after {
+      content: "×";
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      color: #fff;
+      font-size: 2.5rem;
+      cursor: pointer;
+    }
+
+    /* ======== FOOTER ======== */
+    .footer {
+      text-align: center;
+      padding: 2rem;
+      border-top: 1px solid #eee;
+      color: #666;
+      font-size: 0.9rem;
+    }
+
+    /* ======== RESPONSIVE ======== */
+    @media (max-width: 700px) {
+      h2 { font-size: 1.8rem; }
+      .hero { padding: 10rem 1rem; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ======== HEADER ======== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <h1 class="brand">Duván Suesca</h1>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#proyectos">Proyectos</a></li>
+          <li><a href="#disenos">Diseños</a></li>
+          <li><a href="#fotografias">Fotografías</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ======== INICIO ======== -->
+  <section id="inicio" class="hero">
+    <h2>Bienvenido a mi portafolio</h2>
+    <p>Soy Duván Suesca, productor multimedia, artista y creador de contenido. 
+      Este espacio fue creado para mostrarte mi proceso creativo, mis proyectos, imágenes y contenido desarrollado tanto personal como profesionalmente.
+    </p>
+  </section>
+
+  <!-- (El resto del contenido sigue igual) -->
+  <!-- ... -->
+
+
+  
+  <section id="proyectos" class="section">
+    <div class="container">
+      <h2>Proyectos</h2>
+      <p>Aquí podrás ver algunos de mis proyectos destacados.</p>
+
+      <ul style="list-style:none; padding:0; max-width:700px; margin:0 auto;">
+        <li style="margin-bottom:2rem; background:#f9f9f9; border-radius:16px; padding:2rem; box-shadow:0 2px 8px rgba(0,0,0,0.05);">
+          <h3><a href="https://duvansuesca.github.io/instagramm/" target="_blank" style="text-decoration:none; color:#111;">INSTAGRAM</a></h3>
+          <p>Se creó una página web que proporciona el mismo estilo y apartados de Instagram.</p>
+        </li>
+        <li style="margin-bottom:2rem; background:#f9f9f9; border-radius:16px; padding:2rem; box-shadow:0 2px 8px rgba(0,0,0,0.05);">
+          <h3><a href="https://duvansuesca.github.io/rasho-mcqueen/" target="_blank" style="text-decoration:none; color:#111;">VIDEOJUEGO</a></h3>
+          <p>Proyecto en desarrollo: videojuego en el cual puedes conducir un automóvil por la ciudad.</p>
+        </li>
+        <li style="background:#f9f9f9; border-radius:16px; padding:2rem; box-shadow:0 2px 8px rgba(0,0,0,0.05);">
+          <h3><a href="https://duvansuesca.github.io/fichapersonaje/" target="_blank" style="text-decoration:none; color:#111;">PERSONAJE</a></h3>
+          <p>Página web creada para mostrar la historia o representación de un personaje específico.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  
+  <section id="disenos" class="section">
+    <div class="container">
+      <h2>Diseños</h2>
+      <p>Distintos diseños destacados de portadas para canciones con una idea principal y un estilo único.</p>
+
+      <div class="gallery">
+        <div class="gallery-item"><img src="imagenes/portada cuadrada.png" alt="Portada 1"></div>
+        <div class="gallery-item"><img src="imagenes/2.jpg" alt="Portada 2"></div>
+        <div class="gallery-item"><img src="imagenes/portada tonigth.png" alt="Portada 3"></div>
+        <div class="gallery-item"><img src="imagenes/toda uan vida.png" alt="Portada 4"></div>
+        <div class="gallery-item"><img src="imagenes/portadas cuadradas canciones.jpg" alt="Portada 5"></div>
+        <div class="gallery-item"><img src="imagenes/no es facil.png" alt="Portada 6"></div>
+      </div>
+    </div>
+  </section>
+
+  
+  <section id="fotografias" class="section">
+    <div class="container">
+      <h2>Fotografías</h2>
+      <p>Selección de retratos y composiciones visuales.</p>
+
+      <div class="gallery">
+        <div class="gallery-item"><img src="imagenes2/10.png" alt="Fotografía 1"></div>
+        <div class="gallery-item"><img src="imagenes2/11.png" alt="Fotografía 2"></div>
+        <div class="gallery-item"><img src="imagenes2/12.png" alt="Fotografía 3"></div>
+        <div class="gallery-item"><img src="imagenes2/13.png" alt="Fotografía 4"></div>
+        <div class="gallery-item"><img src="imagenes2/1.JPG" alt="Fotografía 5"></div>
+        <div class="gallery-item"><img src="imagenes2/bici.png" alt="Fotografía 6"></div>
+        <div class="gallery-item"><img src="imagenes2/edificio.png" alt="Fotografía 7"></div>
+        <div class="gallery-item"><img src="imagenes2/2.JPG" alt="Fotografía 8"></div>
+        <div class="gallery-item"><img src="imagenes2/Captura de pantalla 2025-10-26 160956.png" alt="Fotografía 9"></div>
+        <div class="gallery-item"><img src="imagenes2/Captura de pantalla 2025-10-26 160644.png" alt="Fotografía 10"></div>
+        <div class="gallery-item"><img src="imagenes2/Captura de pantalla 2025-10-26 160715.png" alt="Fotografía 11"></div>
+        <div class="gallery-item"><img src="imagenes2/Captura de pantalla 2025-10-26 160746.png" alt="Fotografía 12"></div>
+      </div>
+    </div>
+  </section>
+
+  
+  <div class="lightbox" id="lightbox">
+    <img src="" alt="Imagen ampliada">
+  </div>
+
+  
+  <footer class="footer">
+    <p>© 2025 — Tú eres el creador de tu propia historia.</p>
+  </footer>
+
+  
+  <script>
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = lightbox.querySelector("img");
+
+    document.querySelectorAll(".gallery-item img").forEach(img => {
+      img.addEventListener("click", () => {
+        lightbox.classList.add("active");
+        lightboxImg.src = img.src;
+      });
+    });
+
+    lightbox.addEventListener("click", (e) => {
+      if (e.target !== lightboxImg) {
+        lightbox.classList.remove("active");
+      }
+    });
+  </script>
+</body>
+</html>
